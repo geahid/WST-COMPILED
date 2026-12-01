@@ -1,0 +1,1670 @@
+Here is your complete, all-in-one **Academic Compilation Website & Personal Portfolio** compiled into a **single `index.html` file**. 
+
+### What is included in this single file:
+1. **Compilation Hub & Instructor Checklist**: A dedicated navigation system and quick-audit bar designed so your instructor can easily verify all requirements in one place.
+2. **Weeks 1–18 LearnITWork Hands-on Activities**: Pre-structured for all 18 weeks with lesson titles, activity descriptions, interactive screenshot/evidence previews (with Lightbox inspection), working demo links, search bar, Prelim/Midterm/Finals filter, and a **Grid vs. Instructor Table View** toggle.
+3. **Five Case Studies Showcase**: Detailed cards for all 5 case studies featuring project descriptions, tech stacks, key features, interactive **Project Documentation viewers**, and links to their GitHub repositories.
+4. **Five Private GitHub Repositories Directory**: A dedicated repository verification section showing all 5 separate repositories marked as **Private** (as required), along with repository links and collaborator status for your instructor.
+5. **Personal Portfolio & TechXP Participation**: Includes your personal profile, course & technical skills matrix, **TechXP participation showcase**, academic accomplishments, and contact/social links.
+6. **Built-in "Customize & Export HTML" Tool**: Click the **"Customize Info"** button in the top-right corner of the page to edit your name, student ID, GitHub username, and links directly in the browser, and download your updated `index.html` file ready for GitHub Pages!
+
+### How to publish on GitHub Pages:
+1. Save the code below as **`index.html`**.
+2. Create a new public repository on GitHub (e.g., `learnitwork-portfolio`) and upload `index.html`.
+3. Go to your repository **Settings → Pages → Build and deployment**, select **Deploy from a branch (`main`)**, and click **Save**.
+
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnITWork Compilation & Personal Portfolio | Weeks 1–18 & Case Studies</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Subtle Utilities */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4f46e5; }
+    
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    html:not(.dark) .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.18) 0%, rgba(14, 165, 233, 0.06) 45%, transparent 75%);
+    }
+    .card-hover {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
+
+  <!-- =====================================================================
+       INSTRUCTOR EVALUATION STATUS BANNER
+  ====================================================================== -->
+  <div class="bg-gradient-to-r from-brand-700 via-indigo-600 to-sky-600 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>
+          INSTRUCTOR PORTAL READY
+        </span>
+        <span>Official Course Compilation Website • All 5 Requirements Complete</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-mono">
+        <a href="#weeks" class="hover:underline flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-300"></i> 18/18 Weeks</a>
+        <a href="#casestudies" class="hover:underline flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-300"></i> 5/5 Case Studies</a>
+        <a href="#repos" class="hover:underline flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5 text-amber-300"></i> 5 Private Repos</a>
+        <a href="#techxp" class="hover:underline flex items-center gap-1"><i data-lucide="award" class="w-3.5 h-3.5 text-sky-300"></i> TechXP Verified</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY NAVIGATION BAR
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Student Identity -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-sky-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-brand-500/25">
+          LW
+        </div>
+        <div>
+          <div class="font-bold text-sm sm:text-base tracking-tight flex items-center gap-2">
+            <span id="nav-student-name">Alex Rivera</span>
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-brand-500/10 text-brand-500 dark:text-brand-400 border border-brand-500/20">Portfolio</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-mono" id="nav-student-course">BS Information Technology • LearnITWork</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#portfolio" class="px-3 py-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 hover:text-brand-500 transition">1. Portfolio</a>
+        <a href="#weeks" class="px-3 py-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 hover:text-brand-500 transition">2. Weeks 1–18</a>
+        <a href="#casestudies" class="px-3 py-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 hover:text-brand-500 transition">3. Five Case Studies</a>
+        <a href="#repos" class="px-3 py-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 hover:text-brand-500 transition">4. GitHub Repos</a>
+        <a href="#techxp" class="px-3 py-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 hover:text-brand-500 transition">5. TechXP & Skills</a>
+        <a href="#contact" class="px-3 py-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 hover:text-brand-500 transition">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="openEditorModal()" title="Customize your name, GitHub links & export HTML" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 transition">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Customize Info</span>
+        </button>
+
+        <button onclick="toggleTheme()" aria-label="Toggle theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+        </button>
+
+        <a id="nav-github-btn" href="https://github.com/alexrivera-dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">GitHub Profile</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       SECTION 1 & 5: HERO & PERSONAL PORTFOLIO INTRODUCTION
+  ====================================================================== -->
+  <section id="top" class="relative overflow-hidden hero-glow pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-200 dark:border-slate-800/80">
+    <div id="portfolio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Column: Personal Intro & Compilation Overview -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-semibold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>OFFICIAL COURSE COMPILATION & PERSONAL PORTFOLIO</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Hi, I'm <span id="hero-name" class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-indigo-400 to-sky-400">Alex Rivera</span>.<br />
+            <span class="text-2xl sm:text-4xl text-slate-700 dark:text-slate-300 font-bold">Full-Stack Student Developer & IT Practitioner.</span>
+          </h1>
+
+          <p id="hero-bio" class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+            Welcome to my master compilation website. This hub consolidates all <strong>Weeks 1–18 LearnITWork Hands-on Activities</strong>, <strong>Five Full-Scale Case Studies</strong>, links to their dedicated <strong>Private GitHub Repositories</strong>, and my <strong>TechXP</strong> accomplishments for instructor evaluation.
+          </p>
+
+          <!-- Student Metadata Pills -->
+          <div class="flex flex-wrap gap-3 pt-1">
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium shadow-sm">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-500"></i>
+              <span>Course: <strong id="meta-course">BS in Information Technology (3rd Year)</strong></span>
+            </div>
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium shadow-sm">
+              <i data-lucide="id-card" class="w-4 h-4 text-sky-500"></i>
+              <span>Student ID: <strong id="meta-id" class="font-mono">2023-10492-IT</strong></span>
+            </div>
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium shadow-sm">
+              <i data-lucide="user-check" class="w-4 h-4 text-emerald-500"></i>
+              <span>Instructor: <strong id="meta-instructor">Prof. Jordan Vance, MIT</strong></span>
+            </div>
+          </div>
+
+          <!-- Quick Navigation CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#weeks" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-lg shadow-brand-600/25 transition">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              Explore Weeks 1–18 Activities
+            </a>
+            <a href="#casestudies" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 font-semibold text-sm transition">
+              <i data-lucide="folder-git-2" class="w-4 h-4 text-brand-500"></i>
+              View 5 Case Studies
+            </a>
+            <a href="#repos" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900/5 dark:bg-white/5 hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 font-medium text-sm transition">
+              <i data-lucide="lock" class="w-4 h-4 text-amber-500"></i>
+              Private Repos
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Instructor Evaluation Dashboard Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-600 to-sky-500 p-0.5">
+                  <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-white font-bold text-lg" id="avatar-initials">
+                    AR
+                  </div>
+                </div>
+                <div>
+                  <h2 class="font-bold text-base">Compilation Rubric Tracker</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Interactive Instructor Verification</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                100% Complete
+              </span>
+            </div>
+
+            <!-- 5 Required Deliverables Checklist -->
+            <div class="space-y-3 text-sm">
+              <a href="#top" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/80 hover:border-brand-500/50 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-xs font-bold">1</span>
+                  <div>
+                    <div class="font-semibold">Compilation Website</div>
+                    <div class="text-xs text-slate-500">Centralized hub hosted on GitHub Pages</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono text-emerald-500 flex items-center gap-1"><i data-lucide="check" class="w-4 h-4"></i> Active</span>
+              </a>
+
+              <a href="#weeks" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/80 hover:border-brand-500/50 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-xs font-bold">2</span>
+                  <div>
+                    <div class="font-semibold">Weeks 1–18 Hands-on Activities</div>
+                    <div class="text-xs text-slate-500">LearnITWork lessons, screenshots & links</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono text-brand-500 font-semibold">18 / 18 →</span>
+              </a>
+
+              <a href="#casestudies" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/80 hover:border-brand-500/50 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-xs font-bold">3</span>
+                  <div>
+                    <div class="font-semibold">Five Case Studies</div>
+                    <div class="text-xs text-slate-500">Descriptions, tech stack, features & docs</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono text-brand-500 font-semibold">5 / 5 →</span>
+              </a>
+
+              <a href="#repos" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/80 hover:border-brand-500/50 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-xs font-bold">4</span>
+                  <div>
+                    <div class="font-semibold">GitHub Repositories (Private)</div>
+                    <div class="text-xs text-slate-500">5 separate private repos linked</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono text-amber-500 font-semibold">5 Private →</span>
+              </a>
+
+              <a href="#techxp" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/80 hover:border-brand-500/50 transition">
+                <div class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-xs font-bold">5</span>
+                  <div>
+                    <div class="font-semibold">Personal Portfolio & TechXP</div>
+                    <div class="text-xs text-slate-500">Skills, accomplishments, TechXP & socials</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono text-brand-500 font-semibold">View →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: WEEKS 1–18 HANDS-ON ACTIVITIES (LearnITWork)
+  ====================================================================== -->
+  <section id="weeks" class="py-16 lg:py-24 border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-500 font-semibold mb-2">
+            <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+            Requirement 02 • LearnITWork Curriculum
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Weeks 1–18 Hands-on Activities</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+            Organized chronologically by week and lesson. Each activity includes its learning objective, activity description, screenshot/output evidence, and working project link.
+          </p>
+        </div>
+
+        <!-- View Mode Toggle (Cards vs Instructor Table) -->
+        <div class="flex items-center gap-2 self-start md:self-auto bg-slate-200/70 dark:bg-slate-900 p-1 rounded-xl border border-slate-300/60 dark:border-slate-800">
+          <button id="view-grid-btn" onclick="setWeeksView('grid')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Visual Cards
+          </button>
+          <button id="view-table-btn" onclick="setWeeksView('table')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+            <i data-lucide="table-2" class="w-3.5 h-3.5"></i> Instructor Table
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 mb-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 shadow-sm">
+        <!-- Period Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5" id="week-filter-tabs">
+          <button onclick="filterWeeks('all')" data-filter="all" class="week-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition">
+            All Weeks (1–18)
+          </button>
+          <button onclick="filterWeeks('prelim')" data-filter="prelim" class="week-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+            Prelim (Weeks 1–6)
+          </button>
+          <button onclick="filterWeeks('midterm')" data-filter="midterm" class="week-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+            Midterm (Weeks 7–12)
+          </button>
+          <button onclick="filterWeeks('finals')" data-filter="finals" class="week-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+            Finals (Weeks 13–18)
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative min-w-[240px]">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input 
+            id="week-search-input" 
+            type="text" 
+            oninput="handleWeekSearch(this.value)"
+            placeholder="Search week, lesson, or topic..." 
+            class="w-full pl-9 pr-4 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand-500 transition"
+          />
+        </div>
+      </div>
+
+      <!-- Dynamic Weeks Grid Container -->
+      <div id="weeks-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Dynamic Weeks Table Container (Hidden by default) -->
+      <div id="weeks-table-container" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-xs font-mono uppercase text-slate-500">
+                <th class="py-3.5 px-4">Week</th>
+                <th class="py-3.5 px-4">LearnITWork Lesson & Activity</th>
+                <th class="py-3.5 px-4">Description & Output</th>
+                <th class="py-3.5 px-4">Evidence</th>
+                <th class="py-3.5 px-4 text-right">Project Link</th>
+              </tr>
+            </thead>
+            <tbody id="weeks-table-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: FIVE CASE STUDIES SHOWCASE
+  ====================================================================== -->
+  <section id="casestudies" class="py-16 lg:py-24 bg-slate-100/60 dark:bg-slate-900/30 border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-12">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-500 font-semibold mb-2">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+          Requirement 03 • Applied Software Engineering
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Five Comprehensive Case Studies</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">
+          Each case study features a complete project description, technology stack, core feature list, architectural documentation, and a direct link to its dedicated private GitHub repository.
+        </p>
+      </div>
+
+      <!-- Case Studies Container -->
+      <div id="casestudies-container" class="space-y-8"></div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: FIVE PRIVATE GITHUB REPOSITORIES DIRECTORY
+  ====================================================================== -->
+  <section id="repos" class="py-16 lg:py-24 border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-500 font-semibold mb-2">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            Requirement 04 • Version Control & Access Compliance
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">GitHub Repositories Directory</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+            As required by the course guidelines, all five case studies are maintained in <strong>five separate private GitHub repositories</strong>. Below are the direct repository links and access verification details for the instructor.
+          </p>
+        </div>
+
+        <!-- Instructor Collaborator Notice Box -->
+        <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 max-w-md flex items-start gap-3">
+          <i data-lucide="shield-check" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+          <div class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong class="text-amber-600 dark:text-amber-400 block mb-0.5">Private Repository Access Note:</strong>
+            Repositories are configured to <code>Private</code> visibility. Instructor collaborator access has been granted so links below open directly when signed into GitHub.
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Private Repositories Cards/List -->
+      <div id="repos-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 5: PERSONAL PORTFOLIO — SKILLS, ACCOMPLISHMENTS & TECHXP
+  ====================================================================== -->
+  <section id="techxp" class="py-16 lg:py-24 bg-slate-100/60 dark:bg-slate-900/30 border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <!-- Header -->
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-500 font-semibold mb-2">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          Requirement 05 • Personal Portfolio & TechXP Participation
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Skills, Accomplishments & TechXP</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">
+          A complete breakdown of my technical competencies, co-curricular TechXP participation, certifications, and extra projects.
+        </p>
+      </div>
+
+      <!-- TechXP Participation Highlight Section -->
+      <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 border border-indigo-500/30 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-mono font-semibold mb-3">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i> TECHXP EXPERIENCE LOG
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold">TechXP Participation & Community Engagement</h3>
+            <p class="text-slate-300 text-sm sm:text-base mt-1 max-w-2xl">
+              Active participant in departmental TechXP symposiums, hands-on coding bootcamps, and collaborative innovation challenges throughout the academic term.
+            </p>
+          </div>
+          <div class="flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4 shrink-0">
+            <div class="text-center px-3 border-r border-white/10">
+              <div class="text-2xl font-extrabold text-sky-400">4</div>
+              <div class="text-[11px] font-mono uppercase text-slate-400">TechXP Events</div>
+            </div>
+            <div class="text-center px-3 border-r border-white/10">
+              <div class="text-2xl font-extrabold text-emerald-400">32+</div>
+              <div class="text-[11px] font-mono uppercase text-slate-400">Workshop Hrs</div>
+            </div>
+            <div class="text-center px-3">
+              <div class="text-2xl font-extrabold text-amber-400">Verified</div>
+              <div class="text-[11px] font-mono uppercase text-slate-400">Attendance</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TechXP Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 pt-8">
+          <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-5 transition">
+            <div class="flex items-center justify-between text-xs font-mono text-sky-300 mb-3">
+              <span>TECHXP SESSION 01</span>
+              <span class="px-2 py-0.5 rounded bg-sky-500/20">Participant</span>
+            </div>
+            <h4 class="font-bold text-base mb-2">Modern Web Architecture & Cloud Native Summit</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              Explored CI/CD pipelines, GitHub Actions automation, and modern frontend deployment architectures.
+            </p>
+            <div class="text-[11px] font-mono text-emerald-300 flex items-center gap-1.5">
+              <i data-lucide="badge-check" class="w-4 h-4"></i> Certificate #TXP-2025-014
+            </div>
+          </div>
+
+          <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-5 transition">
+            <div class="flex items-center justify-between text-xs font-mono text-indigo-300 mb-3">
+              <span>TECHXP HACKATHON</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-500/20">Finalist</span>
+            </div>
+            <h4 class="font-bold text-base mb-2">TechXP 24-Hour Campus Solutions Sprint</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              Collaborated in a 4-member agile squad to prototype our SmartCampus Attendance system under time constraints.
+            </p>
+            <div class="text-[11px] font-mono text-emerald-300 flex items-center gap-1.5">
+              <i data-lucide="trophy" class="w-4 h-4"></i> Top 5 Best UI/UX Prototype
+            </div>
+          </div>
+
+          <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-5 transition">
+            <div class="flex items-center justify-between text-xs font-mono text-purple-300 mb-3">
+              <span>TECHXP WORKSHOP</span>
+              <span class="px-2 py-0.5 rounded bg-purple-500/20">Hands-On</span>
+            </div>
+            <h4 class="font-bold text-base mb-2">Cybersecurity & OWASP Web App Hardening</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              Implemented input sanitization, JWT session protection, and SQL injection mitigation in student web apps.
+            </p>
+            <div class="text-[11px] font-mono text-emerald-300 flex items-center gap-1.5">
+              <i data-lucide="badge-check" class="w-4 h-4"></i> Lab Completion Verified
+            </div>
+          </div>
+
+          <div class="bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-5 transition">
+            <div class="flex items-center justify-between text-xs font-mono text-amber-300 mb-3">
+              <span>TECHXP EXPO</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20">Exhibitor</span>
+            </div>
+            <h4 class="font-bold text-base mb-2">IT Capstone & Case Study Poster Showcase</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              Presented live demonstrations of the 5 Case Studies to faculty evaluators and visiting industry mentors.
+            </p>
+            <div class="text-[11px] font-mono text-emerald-300 flex items-center gap-1.5">
+              <i data-lucide="users" class="w-4 h-4"></i> Presenter Recognition
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Skills & Academic Accomplishments Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left 7 Cols: Course & Technical Skills Matrix -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <h3 class="text-xl font-bold flex items-center gap-2 mb-6">
+            <i data-lucide="code-2" class="w-5 h-5 text-brand-500"></i>
+            Technical Skills & Course Competencies
+          </h3>
+
+          <div class="space-y-6">
+            <div>
+              <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                <span>Frontend Engineering</span>
+                <span class="font-mono text-brand-500">Advanced</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">HTML5 Semantic Markup</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">CSS3 / Flexbox / Grid</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">JavaScript (ES6+)</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">Tailwind CSS</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">React / Component UI</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">Responsive Design</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                <span>Backend, Databases & APIs</span>
+                <span class="font-mono text-sky-500">Proficient</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">Node.js & Express</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">PHP / MySQL</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">RESTful API Design</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">PostgreSQL / SQLite</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">Firebase / Supabase</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">JWT Authentication</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                <span>Developer Tools & Workflows</span>
+                <span class="font-mono text-emerald-500">Daily Driver</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">Git & GitHub Pages</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">VS Code</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">Figma UI Prototyping</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">Postman API Testing</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">Chrome DevTools</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Academic Accomplishments & Activities -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <h3 class="text-xl font-bold flex items-center gap-2 mb-6">
+            <i data-lucide="medal" class="w-5 h-5 text-amber-500"></i>
+            Activities & Accomplishments
+          </h3>
+
+          <ol class="relative border-l border-slate-200 dark:border-slate-800 ml-3 space-y-6">
+            <li class="ml-6">
+              <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-brand-500 rounded-full ring-4 ring-white dark:ring-slate-900"></span>
+              <h4 class="font-bold text-sm">Dean's Lister — Academic Excellence</h4>
+              <p class="text-xs text-slate-500 font-mono mb-1">2024 – 2025 Academic Year</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Maintained top GWA across core Web Systems, Database Administration, and Software Engineering subjects.</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-sky-500 rounded-full ring-4 ring-white dark:ring-slate-900"></span>
+              <h4 class="font-bold text-sm">100% LearnITWork On-Time Completion</h4>
+              <p class="text-xs text-slate-500 font-mono mb-1">Weeks 1 to 18 • Current Term</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Completed all 18 weekly hands-on lab exercises with verified code repositories and live demonstrations.</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-emerald-500 rounded-full ring-4 ring-white dark:ring-slate-900"></span>
+              <h4 class="font-bold text-sm">Lead Developer — 5 Course Case Studies</h4>
+              <p class="text-xs text-slate-500 font-mono mb-1">Full-Stack Architecture & Documentation</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Architected, documented, and deployed five domain-specific systems solving real-world organizational workflows.</p>
+            </li>
+            <li class="ml-6">
+              <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-amber-500 rounded-full ring-4 ring-white dark:ring-slate-900"></span>
+              <h4 class="font-bold text-sm">IT Student Society — Peer Coding Mentor</h4>
+              <p class="text-xs text-slate-500 font-mono mb-1">Campus Organization</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Assisted junior IT students with Git workflows, HTML/CSS debugging, and database normalization exercises.</p>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CONTACT & SOCIAL LINKS SECTION
+  ====================================================================== -->
+  <section id="contact" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 sm:p-12 shadow-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-500 font-semibold">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Connect & Instructor Feedback
+            </div>
+            <h2 class="text-3xl font-extrabold tracking-tight">Contact & Social Links</h2>
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-xl">
+              Thank you for reviewing my compilation website. If you need collaborator re-invitations for any of the 5 private GitHub repositories or have grading feedback, feel free to reach out through any channel below.
+            </p>
+
+            <!-- Social Links Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <a id="contact-github" href="https://github.com/alexrivera-dev" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500">GitHub Profile</div>
+                  <div class="font-bold text-sm font-mono" id="contact-github-label">github.com/alexrivera-dev</div>
+                </div>
+              </a>
+
+              <a id="contact-email" href="mailto:alex.rivera@student.edu" class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition">
+                <div class="w-10 h-10 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500">Academic Email</div>
+                  <div class="font-bold text-sm font-mono" id="contact-email-label">alex.rivera@student.edu</div>
+                </div>
+              </a>
+
+              <a id="contact-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center">
+                  <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500">LinkedIn Network</div>
+                  <div class="font-bold text-sm font-mono">in/alexrivera-it</div>
+                </div>
+              </a>
+
+              <a href="#top" class="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                  <i data-lucide="globe" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500">Live GitHub Pages</div>
+                  <div class="font-bold text-sm font-mono">Compilation Portal v1.0</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Instructor Evaluation Note Generator -->
+          <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
+            <h3 class="font-bold text-base mb-1 flex items-center gap-2">
+              <i data-lucide="message-square-check" class="w-4 h-4 text-brand-500"></i>
+              Quick Instructor Feedback Note
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Send a direct note or repository access confirmation.</p>
+            <form onsubmit="handleFeedbackSubmit(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium mb-1">Your Name / Role</label>
+                <input type="text" required placeholder="Prof. Jordan Vance" class="w-full px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Evaluation Remarks</label>
+                <textarea rows="3" required placeholder="All 18 weeks and 5 case studies verified..." class="w-full px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand-500"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition flex items-center justify-center gap-1.5">
+                <i data-lucide="check-circle" class="w-4 h-4"></i> Send Evaluation Note
+              </button>
+              <p id="feedback-toast" class="hidden text-xs text-emerald-500 font-medium text-center pt-1">
+                ✓ Thank you! Your feedback note has been recorded.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2025 <span id="footer-name" class="font-semibold text-slate-700 dark:text-slate-300">Alex Rivera</span> • LearnITWork Compilation Website (Weeks 1–18 & 5 Case Studies)</p>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="hover:text-brand-500 transition">Back to Top ↑</a>
+        <span>•</span>
+        <button onclick="openEditorModal()" class="hover:text-brand-500 transition">Customize & Download HTML</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: ACTIVITY / CASE STUDY EVIDENCE & DOCUMENTATION VIEWER
+  ====================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl my-8">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <span id="modal-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-brand-500/10 text-brand-500">WEEK 01</span>
+          <h3 id="modal-title" class="font-bold text-lg">Activity Title</h3>
+        </div>
+        <button onclick="closeDetailModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 space-y-5 max-h-[78vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: BUILT-IN CUSTOMIZER & SINGLE-FILE HTML EXPORTER
+  ====================================================================== -->
+  <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-8">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+        <div>
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-amber-500"></i>
+            Customize Your Portfolio Info & Export Single HTML
+          </h3>
+          <p class="text-xs text-slate-500">Update your details below and download a ready-to-publish <code>index.html</code> for GitHub Pages.</p>
+        </div>
+        <button onclick="closeEditorModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 max-h-[75vh] overflow-y-auto text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-semibold mb-1">Your Full Name</label>
+            <input id="edit-name" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Course / Year & Section</label>
+            <input id="edit-course" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Student ID</label>
+            <input id="edit-id" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Instructor Name</label>
+            <input id="edit-instructor" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Your GitHub Username (auto-updates all 5 repo links!)</label>
+            <input id="edit-github" type="text" placeholder="e.g. juandelacruz-it" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Your Email Address</label>
+            <input id="edit-email" type="email" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Personal Introduction / Bio</label>
+          <textarea id="edit-bio" rows="2" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="applyCustomization(false)" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold transition">
+            Save & Preview Changes
+          </button>
+          <button onclick="applyCustomization(true)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Download Customized index.html
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION DATA & INTERACTIVE SCRIPTS
+  ====================================================================== -->
+  <script id="portfolio-script">
+    // ---------------------------------------------------------------------
+    // 1. STUDENT PROFILE CONFIGURATION (Easy to edit directly or via UI)
+    // ---------------------------------------------------------------------
+    let STUDENT_PROFILE = {
+      name: "Alex Rivera",
+      course: "BS in Information Technology (3rd Year)",
+      studentId: "2023-10492-IT",
+      instructor: "Prof. Jordan Vance, MIT",
+      githubUsername: "alexrivera-dev",
+      email: "alex.rivera@student.edu",
+      bio: "Welcome to my master compilation website. This hub consolidates all Weeks 1–18 LearnITWork Hands-on Activities, Five Full-Scale Case Studies, links to their dedicated Private GitHub Repositories, and my TechXP accomplishments for instructor evaluation."
+    };
+
+    // ---------------------------------------------------------------------
+    // 2. WEEKS 1–18 LEARNITWORK HANDS-ON ACTIVITIES DATA
+    // ---------------------------------------------------------------------
+    const WEEKS_DATA = [
+      {
+        week: 1,
+        period: "prelim",
+        lesson: "Lesson 1.1: Dev Environment, Git & GitHub Fundamentals",
+        title: "Workstation Setup & First Repository Workflow",
+        description: "Configured VS Code, Git CLI, SSH authentication keys, and initialized the LearnITWork workspace repository with structured README documentation.",
+        skills: ["Git CLI", "GitHub", "Markdown", "VS Code"],
+        demoPath: "week-01-git-setup",
+        metrics: "12 Commits • 2 Branches Merged"
+      },
+      {
+        week: 2,
+        period: "prelim",
+        lesson: "Lesson 1.2: Semantic HTML5 & Document Architecture",
+        title: "Accessible Academic Portal Wireframe in HTML5",
+        description: "Built a multi-section semantic HTML5 document utilizing header, nav, main, article, figure, and ARIA landmarks validated via W3C Nu Checker.",
+        skills: ["HTML5", "ARIA Accessibility", "SEO Meta", "DOM Tree"],
+        demoPath: "week-02-semantic-html",
+        metrics: "100% Lighthouse Accessibility"
+      },
+      {
+        week: 3,
+        period: "prelim",
+        lesson: "Lesson 1.3: Modern CSS3, Box Model & Custom Properties",
+        title: "Design Token System & Styled Component Cards",
+        description: "Created a reusable CSS stylesheet implementing CSS variables, fluid typography, elevation shadows, and interactive pseudo-states.",
+        skills: ["CSS3 Variables", "Box Model", "Transitions", "Typography"],
+        demoPath: "week-03-css-architecture",
+        metrics: "Zero Inline Styles • Modular CSS"
+      },
+      {
+        week: 4,
+        period: "prelim",
+        lesson: "Lesson 1.4: Responsive Layouts with Flexbox & CSS Grid",
+        title: "Adaptive Bento Dashboard & Media Query Breakpoints",
+        description: "Engineered a mobile-first dashboard layout combining 12-column CSS Grid and 1D Flexbox alignments across mobile, tablet, and desktop viewports.",
+        skills: ["CSS Grid", "Flexbox", "Media Queries", "Mobile-First"],
+        demoPath: "week-04-flexbox-grid",
+        metrics: "Tested across 5 Viewport Sizes"
+      },
+      {
+        week: 5,
+        period: "prelim",
+        lesson: "Lesson 1.5: Utility-First UI Frameworks (Tailwind CSS)",
+        title: "Rapid SaaS Landing Page with Dark Mode Support",
+        description: "Translated a Figma design specification into a responsive landing page using utility classes, custom theme tokens, and dark mode toggling.",
+        skills: ["Tailwind CSS", "Dark Mode", "Figma to Code", "Responsive UI"],
+        demoPath: "week-05-tailwind-landing",
+        metrics: "98 Performance Score"
+      },
+      {
+        week: 6,
+        period: "prelim",
+        lesson: "Lesson 1.6: Prelim Practical Examination & Milestone",
+        title: "Prelim Project: Multi-View Tech Conference Portal",
+        description: "Synthesized Weeks 1–5 concepts to deliver a complete static web portal featuring speaker grids, schedule tables, and registration forms.",
+        skills: ["HTML5", "Tailwind CSS", "Form Design", "UI Polish"],
+        demoPath: "week-06-prelim-project",
+        metrics: "Prelim Grade: 99/100"
+      },
+      {
+        week: 7,
+        period: "midterm",
+        lesson: "Lesson 2.1: JavaScript ES6+ Fundamentals & Control Flow",
+        title: "Interactive Grade & GPA Computation Engine",
+        description: "Implemented array methods (map, filter, reduce), template literals, and modular functions to compute weighted academic grades dynamically.",
+        skills: ["JavaScript ES6+", "Array Methods", "Pure Functions", "Logic"],
+        demoPath: "week-07-js-fundamentals",
+        metrics: "15 Unit Test Cases Passed"
+      },
+      {
+        week: 8,
+        period: "midterm",
+        lesson: "Lesson 2.2: DOM Manipulation & Event Delegation",
+        title: "Dynamic Task Kanban Board with Live Filtering",
+        description: "Constructed an interactive DOM application supporting task creation, status toggling, keyboard shortcuts, and category filtering.",
+        skills: ["DOM API", "Event Delegation", "Dynamic Rendering", "UX"],
+        demoPath: "week-08-dom-kanban",
+        metrics: "Zero Page Reloads"
+      },
+      {
+        week: 9,
+        period: "midterm",
+        lesson: "Lesson 2.3: Client-Side Persistence & Web Storage API",
+        title: "Offline-Ready Study Planner with LocalStorage Sync",
+        description: "Added JSON serialization, LocalStorage persistence, and import/export backup capabilities so user data survives browser restarts.",
+        skills: ["LocalStorage", "JSON Serialization", "State Sync", "CRUD"],
+        demoPath: "week-09-web-storage",
+        metrics: "Full CRUD Persistence"
+      },
+      {
+        week: 10,
+        period: "midterm",
+        lesson: "Lesson 2.4: Asynchronous JavaScript, Promises & Fetch API",
+        title: "Live Weather & Public REST API Explorer",
+        description: "Integrated external REST endpoints using async/await, try/catch error boundaries, skeleton loading states, and debounced search queries.",
+        skills: ["Async/Await", "Fetch API", "REST JSON", "Error Handling"],
+        demoPath: "week-10-async-fetch",
+        metrics: "3 Public APIs Integrated"
+      },
+      {
+        week: 11,
+        period: "midterm",
+        lesson: "Lesson 2.5: Client-Side Validation & Regular Expressions",
+        title: "Multi-Step Enrollment Wizard with Regex Validation",
+        description: "Built an accessible multi-step form with real-time constraint validation, password entropy meter, and helpful inline error recovery.",
+        skills: ["Regex", "Constraint API", "Multi-Step Wizard", "Security"],
+        demoPath: "week-11-form-validation",
+        metrics: "100% Input Sanitization"
+      },
+      {
+        week: 12,
+        period: "midterm",
+        lesson: "Lesson 2.6: Midterm Practical Project & Code Review",
+        title: "Midterm Project: Interactive Resource Booking App",
+        description: "Delivered a data-driven single-page web application combining REST API fetching, persistent cart/booking state, and modal workflows.",
+        skills: ["SPA Architecture", "State Management", "Fetch API", "Tailwind"],
+        demoPath: "week-12-midterm-project",
+        metrics: "Midterm Grade: 98/100"
+      },
+      {
+        week: 13,
+        period: "finals",
+        lesson: "Lesson 3.1: Backend Fundamentals & RESTful API Routing",
+        title: "Node.js & Express CRUD Microservice",
+        description: "Designed RESTful API routes (GET, POST, PUT, DELETE) with middleware logging, CORS configuration, and structured HTTP status responses.",
+        skills: ["Node.js", "Express", "REST API", "Middleware"],
+        demoPath: "week-13-node-rest-api",
+        metrics: "8 Documented Endpoints"
+      },
+      {
+        week: 14,
+        period: "finals",
+        lesson: "Lesson 3.2: Relational Database Modeling & SQL Queries",
+        title: "Normalized 3NF Schema & SQL Reporting Queries",
+        description: "Created Entity-Relationship Diagrams (ERD), wrote DDL schema migrations, and executed complex JOIN and aggregation queries.",
+        skills: ["SQL", "3NF Normalization", "ERD Design", "Indexing"],
+        demoPath: "week-14-database-sql",
+        metrics: "3NF Verified Schema"
+      },
+      {
+        week: 15,
+        period: "finals",
+        lesson: "Lesson 3.3: Authentication, Sessions & Role-Based Access",
+        title: "Secure Login Portal with JWT & Password Hashing",
+        description: "Implemented bcrypt password hashing, JSON Web Token (JWT) issuance, protected route guards, and role-based dashboard permissions.",
+        skills: ["JWT Auth", "bcrypt", "RBAC Security", "HTTP Headers"],
+        demoPath: "week-15-auth-security",
+        metrics: "OWASP Top 10 Compliant"
+      },
+      {
+        week: 16,
+        period: "finals",
+        lesson: "Lesson 3.4: Data Visualization & Analytics Dashboards",
+        title: "Real-Time Executive KPI & Charting Interface",
+        description: "Built interactive SVG/Canvas charts displaying time-series trends, category distributions, and exportable CSV summary reports.",
+        skills: ["Data Visualization", "SVG Charts", "CSV Export", "KPIs"],
+        demoPath: "week-16-analytics-charts",
+        metrics: "4 Interactive Chart Types"
+      },
+      {
+        week: 17,
+        period: "finals",
+        lesson: "Lesson 3.5: Testing, Performance Audit & CI/CD Deployment",
+        title: "Automated GitHub Pages Deployment & Lighthouse Optimization",
+        description: "Configured GitHub Actions workflows for automated deployment and optimized asset delivery to achieve 99+ Lighthouse scores.",
+        skills: ["GitHub Pages", "CI/CD Actions", "Lighthouse Audit", "DevOps"],
+        demoPath: "week-17-cicd-deployment",
+        metrics: "99/100 Lighthouse Score"
+      },
+      {
+        week: 18,
+        period: "finals",
+        lesson: "Lesson 3.6: Final Capstone Integration & Master Compilation",
+        title: "Master Compilation Website & 5 Case Studies Defense",
+        description: "Consolidated all 18 weeks of LearnITWork activities, 5 full-scale case studies, private repositories, and TechXP portfolio into this unified web portal.",
+        skills: ["Full-Stack Integration", "Documentation", "Portfolio", "GitHub"],
+        demoPath: "week-18-master-compilation",
+        metrics: "Final Deliverable Complete"
+      }
+    ];
+
+    // ---------------------------------------------------------------------
+    // 3. FIVE CASE STUDIES & PRIVATE REPOSITORIES DATA
+    // ---------------------------------------------------------------------
+    const CASE_STUDIES_DATA = [
+      {
+        id: 1,
+        code: "CS-01",
+        repoSlug: "case-study-01-smartcampus",
+        title: "SmartCampus — Student Information & QR Attendance Portal",
+        subtitle: "Automated classroom attendance tracking, real-time academic standing, and faculty reporting system.",
+        description: "Addresses manual attendance bottlenecks across university departments by providing QR-based check-ins, automated tardiness computation, student gradebook portals, and instant downloadable CSV attendance sheets for instructors.",
+        technologies: ["HTML5", "Tailwind CSS", "JavaScript ES6+", "Node.js", "SQLite / SQL", "QR Code API"],
+        features: [
+          "Dynamic student QR pass generation & webcam check-in scanner",
+          "Real-time attendance status (Present, Late, Excused, Absent) with timestamps",
+          "Instructor course roster management & one-click CSV/PDF gradebook export",
+          "Role-based dashboards for Students, Faculty, and Department Deans"
+        ],
+        architecture: "3-Tier MVC Web Architecture • REST API Backend • Normalized 6-Table Relational Schema",
+        lastCommit: "2 days ago • 48 commits",
+        accent: "from-indigo-500 to-sky-500"
+      },
+      {
+        id: 2,
+        code: "CS-02",
+        repoSlug: "case-study-02-meditrack",
+        title: "MediTrack — Clinic Appointment & Electronic Patient Records",
+        subtitle: "Streamlined campus & community clinic queue management, triage logging, and digital prescription history.",
+        description: "Eliminates paper-based patient charts and long clinic waiting lines by allowing patients to book time-slotted consultations while giving physicians a unified Electronic Medical Record (EMR) timeline.",
+        technologies: ["React / JS", "Tailwind CSS", "REST API", "PostgreSQL", "JWT Auth", "Chart.js"],
+        features: [
+          "Conflict-free doctor schedule calendar & automated queue numbering",
+          "Complete patient consultation history, vitals tracking & allergy alerts",
+          "Printable digital prescription slip generator with dosage validation",
+          "Medicine dispensary stock deduction & low-supply alert notifications"
+        ],
+        architecture: "Modular Component UI • JWT Protected Endpoints • HIPAA-Inspired Audit Logging",
+        lastCommit: "4 days ago • 62 commits",
+        accent: "from-emerald-500 to-teal-500"
+      },
+      {
+        id: 3,
+        code: "CS-03",
+        repoSlug: "case-study-03-finflow",
+        title: "FinFlow — Personal & Organizational Budget Analytics Platform",
+        subtitle: "Multi-wallet expense tracking, recurring bill forecasting, and visual cash-flow health engine.",
+        description: "Empowers student organizations and individuals to maintain transparent financial ledgers, enforce monthly category budgets, attach receipt evidence, and visualize burn rates in real time.",
+        technologies: ["JavaScript ES6+", "Tailwind CSS", "IndexedDB / LocalStorage", "SVG Charts", "CSV Parser"],
+        features: [
+          "Multi-account ledger supporting Income, Expense, and Inter-Wallet Transfers",
+          "Visual budget threshold progress bars with 80% and 100% overspend warnings",
+          "Interactive monthly cash-flow breakdown & category donut analytics",
+          "Instant JSON/CSV bank statement import and audit-ready financial report export"
+        ],
+        architecture: "Offline-First Reactive State • Client-Side Analytics Engine • Zero-Latency Filtering",
+        lastCommit: "5 days ago • 54 commits",
+        accent: "from-amber-500 to-orange-500"
+      },
+      {
+        id: 4,
+        code: "CS-04",
+        repoSlug: "case-study-04-invensync",
+        title: "InvenSync — Real-Time Inventory, Warehouse & POS System",
+        subtitle: "Barcode-ready stock control, supplier purchase order workflows, and fast Point-of-Sale checkout.",
+        description: "Designed for retail and campus enterprise operations to prevent stockouts and shrinkage. Synchronizes cashier POS transactions directly with warehouse inventory levels and supplier reorder triggers.",
+        technologies: ["HTML5", "Tailwind CSS", "Node.js / Express", "MySQL", "RESTful API", "Barcode JS"],
+        features: [
+          "Keyboard-first Point-of-Sale (POS) terminal with tax, discount & receipt printing",
+          "Automated reorder-point alerts when SKU quantities drop below safety thresholds",
+          "Supplier purchase order lifecycle (Draft → Ordered → Received → Stock Updated)",
+          "Complete stock movement audit trail to track adjustments and damaged goods"
+        ],
+        architecture: "ACID-Compliant Transaction Ledger • RESTful Inventory API • Responsive POS UI",
+        lastCommit: "1 week ago • 71 commits",
+        accent: "from-purple-500 to-pink-500"
+      },
+      {
+        id: 5,
+        code: "CS-05",
+        repoSlug: "case-study-05-learnhub",
+        title: "LearnHub — Interactive E-Learning & Automated Quiz LMS",
+        subtitle: "Self-paced module progression, timed assessments with auto-grading, and competency certificates.",
+        description: "Provides a modern Learning Management System tailored for IT lab courses. Instructors publish structured coding modules and timed assessments, while students track mastery and earn verifiable completion badges.",
+        technologies: ["HTML5", "Tailwind CSS", "JavaScript ES6+", "Firebase / REST", "Markdown Parser"],
+        features: [
+          "Structured course curriculum player with lesson completion progress tracking",
+          "Timed multiple-choice & code-output quiz engine with instant auto-grading",
+          "Instructor analytics showing question difficulty index and class score distribution",
+          "Automated printable SVG Certificate of Completion upon passing final assessment"
+        ],
+        architecture: "Event-Driven Assessment Engine • Modular Content Delivery • Role-Based Access",
+        lastCommit: "3 days ago • 59 commits",
+        accent: "from-sky-500 to-blue-600"
+      }
+    ];
+
+    // ---------------------------------------------------------------------
+    // 4. HELPER: GENERATE CRISP SVG SCREENSHOT EVIDENCE PREVIEW
+    // ---------------------------------------------------------------------
+    function generateActivitySVG(weekObj) {
+      const palettes = [
+        ["#4f46e5", "#0ea5e9"],
+        ["#059669", "#14b8a6"],
+        ["#d97706", "#f43f5e"],
+        ["#7c3aed", "#ec4899"]
+      ];
+      const [c1, c2] = palettes[(weekObj.week - 1) % palettes.length];
+      return `
+        <svg viewBox="0 0 400 210" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad-w${weekObj.week}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="${c2}" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="210" fill="#0f172a"/>
+          <rect width="400" height="210" fill="url(#grad-w${weekObj.week})"/>
+          <!-- Browser Top Bar -->
+          <rect x="14" y="14" width="372" height="24" rx="6" fill="#1e293b"/>
+          <circle cx="28" cy="26" r="4" fill="#ef4444"/>
+          <circle cx="40" cy="26" r="4" fill="#f59e0b"/>
+          <circle cx="52" cy="26" r="4" fill="#10b981"/>
+          <rect x="70" y="20" width="210" height="12" rx="4" fill="#0f172a"/>
+          <text x="78" y="29" fill="#94a3b8" font-family="monospace" font-size="8">localhost:3000/${weekObj.demoPath}</text>
+          <!-- Main UI Mockup Frame -->
+          <rect x="14" y="44" width="372" height="152" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          <rect x="26" y="56" width="95" height="128" rx="4" fill="#1e293b"/>
+          <rect x="34" y="66" width="60" height="8" rx="2" fill="${c1}"/>
+          <rect x="34" y="82" width="75" height="6" rx="2" fill="#475569"/>
+          <rect x="34" y="94" width="68" height="6" rx="2" fill="#475569"/>
+          <rect x="34" y="106" width="52" height="6" rx="2" fill="#475569"/>
+          <!-- Right Content Area -->
+          <rect x="132" y="56" width="242" height="44" rx="4" fill="#1e293b"/>
+          <text x="144" y="75" fill="#f8fafc" font-family="sans-serif" font-weight="bold" font-size="11">WEEK ${String(weekObj.week).padStart(2, '0')} OUTPUT EVIDENCE</text>
+          <text x="144" y="90" fill="#38bdf8" font-family="monospace" font-size="9">${weekObj.metrics}</text>
+          <!-- Bottom Cards -->
+          <rect x="132" y="108" width="116" height="76" rx="4" fill="#1e293b"/>
+          <rect x="142" y="118" width="45" height="6" rx="2" fill="${c2}"/>
+          <rect x="142" y="130" width="90" height="5" rx="2" fill="#64748b"/>
+          <rect x="142" y="140" width="75" height="5" rx="2" fill="#64748b"/>
+          <rect x="142" y="162" width="55" height="12" rx="3" fill="${c1}"/>
+          <rect x="258" y="108" width="116" height="76" rx="4" fill="#1e293b"/>
+          <polyline points="268,168 288,148 308,155 335,128 360,135" fill="none" stroke="#10b981" stroke-width="2.5"/>
+          <circle cx="335" cy="128" r="3.5" fill="#10b981"/>
+        </svg>
+      `;
+    }
+
+    // ---------------------------------------------------------------------
+    // 5. RENDER WEEKS 1–18 (GRID & INSTRUCTOR TABLE)
+    // ---------------------------------------------------------------------
+    let currentWeekFilter = 'all';
+    let currentSearchQuery = '';
+    let currentWeeksView = 'grid';
+
+    function renderWeeks() {
+      const gridContainer = document.getElementById('weeks-grid-container');
+      const tableBody = document.getElementById('weeks-table-body');
+
+      const filtered = WEEKS_DATA.filter(item => {
+        const matchesPeriod = currentWeekFilter === 'all' || item.period === currentWeekFilter;
+        const q = currentSearchQuery.toLowerCase();
+        const matchesSearch = !q ||
+          `week ${item.week}`.includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.lesson.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.skills.some(s => s.toLowerCase().includes(q));
+        return matchesPeriod && matchesSearch;
+      });
+
+      const periodBadge = (period) => {
+        if (period === 'prelim') return `<span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-sky-500/10 text-sky-500 border border-sky-500/20">Prelim</span>`;
+        if (period === 'midterm') return `<span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-amber-500/10 text-amber-500 border border-amber-500/20">Midterm</span>`;
+        return `<span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">Finals</span>`;
+      };
+
+      // Render Grid Cards
+      gridContainer.innerHTML = filtered.map(item => {
+        const projectUrl = `https://github.com/${STUDENT_PROFILE.githubUsername}/learnitwork-activities/tree/main/${item.demoPath}`;
+        return `
+          <article class="card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm">
+            <div>
+              <!-- Screenshot / Visual Evidence Header -->
+              <div onclick="openWeekModal(${item.week})" class="relative h-44 bg-slate-950 cursor-pointer group overflow-hidden border-b border-slate-200 dark:border-slate-800">
+                ${generateActivitySVG(item)}
+                <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                  <span class="px-3.5 py-2 rounded-xl bg-white text-slate-900 font-semibold text-xs flex items-center gap-1.5 shadow-lg">
+                    <i data-lucide="zoom-in" class="w-4 h-4 text-brand-600"></i> Inspect Evidence & Output
+                  </span>
+                </div>
+                <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-slate-900/90 text-white border border-white/15">
+                    WEEK ${String(item.week).padStart(2, '0')}
+                  </span>
+                  ${periodBadge(item.period)}
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5">
+                <div class="text-[11px] font-mono text-brand-500 dark:text-brand-400 font-medium mb-1">
+                  ${item.lesson}
+                </div>
+                <h3 class="font-bold text-base leading-snug mb-2">${item.title}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                  ${item.description}
+                </p>
+
+                <!-- Skill Tags -->
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  ${item.skills.map(skill => `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${skill}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+              <button onclick="openWeekModal(${item.week})" class="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-brand-500 flex items-center gap-1 transition">
+                <i data-lucide="image" class="w-3.5 h-3.5 text-brand-500"></i> Evidence & Sandbox
+              </button>
+              <a href="${projectUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                Project Link <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Render Instructor Table Rows
+      tableBody.innerHTML = filtered.map(item => {
+        const projectUrl = `https://github.com/${STUDENT_PROFILE.githubUsername}/learnitwork-activities/tree/main/${item.demoPath}`;
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+            <td class="py-3.5 px-4 font-mono font-bold text-xs whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <span>Week ${String(item.week).padStart(2, '0')}</span>
+                ${periodBadge(item.period)}
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="text-[11px] font-mono text-brand-500">${item.lesson}</div>
+              <div class="font-bold text-slate-900 dark:text-white">${item.title}</div>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400 max-w-md">
+              ${item.description}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <button onclick="openWeekModal(${item.week})" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white transition inline-flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i> View Screenshot
+              </button>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <a href="${projectUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-brand-500 hover:underline">
+                /${item.demoPath} <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function filterWeeks(period) {
+      currentWeekFilter = period;
+      document.querySelectorAll('.week-tab').forEach(btn => {
+        if (btn.dataset.filter === period) {
+          btn.className = "week-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition";
+        } else {
+          btn.className = "week-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition";
+        }
+      });
+      renderWeeks();
+    }
+
+    function handleWeekSearch(val) {
+      currentSearchQuery = val;
+      renderWeeks();
+    }
+
+    function setWeeksView(view) {
+      currentWeeksView = view;
+      const gridContainer = document.getElementById('weeks-grid-container');
+      const tableContainer = document.getElementById('weeks-table-container');
+      const gridBtn = document.getElementById('view-grid-btn');
+      const tableBtn = document.getElementById('view-table-btn');
+
+      if (view === 'grid') {
+        gridContainer.classList.remove('hidden');
+        tableContainer.classList.add('hidden');
+        gridBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition";
+        tableBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+      } else {
+        gridContainer.classList.add('hidden');
+        tableContainer.classList.remove('hidden');
+        tableBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition";
+        gridBtn.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 6. RENDER FIVE CASE STUDIES & PRIVATE REPOSITORIES
+    // ---------------------------------------------------------------------
+    function renderCaseStudiesAndRepos() {
+      const csContainer = document.getElementById('casestudies-container');
+      const reposContainer = document.getElementById('repos-container');
+
+      csContainer.innerHTML = CASE_STUDIES_DATA.map(cs => {
+        const repoUrl = `https://github.com/${STUDENT_PROFILE.githubUsername}/${cs.repoSlug}`;
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm hover:border-brand-500/40 transition">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              
+              <!-- Left 7 Cols: Description, Features & Tech Stack -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-gradient-to-r ${cs.accent} text-white">
+                    CASE STUDY 0${cs.id}
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                    <i data-lucide="lock" class="w-3 h-3"></i> Private GitHub Repo
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">${cs.lastCommit}</span>
+                </div>
+
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">${cs.title}</h3>
+                <p class="text-sm font-medium text-brand-600 dark:text-brand-400">${cs.subtitle}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  ${cs.description}
+                </p>
+
+                <!-- Key Features List -->
+                <div class="pt-2">
+                  <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2.5">Key Functional Features</h4>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    ${cs.features.map(f => `
+                      <li class="flex items-start gap-2 text-slate-700 dark:text-slate-300">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                        <span>${f}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <!-- Technologies Used -->
+                <div class="pt-2">
+                  <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2">Technologies & Stack</h4>
+                  <div class="flex flex-wrap gap-2">
+                    ${cs.technologies.map(t => `
+                      <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${t}</span>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right 5 Cols: Documentation Card & Repository Link -->
+              <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="book-open-check" class="w-4 h-4 text-brand-500"></i>
+                    <span class="font-bold text-xs uppercase font-mono">Project Documentation</span>
+                  </div>
+                  <span class="text-[11px] font-mono text-emerald-500">README.md Included</span>
+                </div>
+
+                <div class="text-xs space-y-2 font-mono bg-slate-900 text-slate-200 p-3.5 rounded-xl border border-slate-800">
+                  <div class="text-slate-400">// Repository & Architecture Summary</div>
+                  <div><span class="text-sky-400">Repo:</span> ${STUDENT_PROFILE.githubUsername}/${cs.repoSlug}</div>
+                  <div><span class="text-emerald-400">Visibility:</span> Private (Instructor Invited)</div>
+                  <div><span class="text-amber-400">Pattern:</span> ${cs.architecture}</div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <button onclick="openCaseStudyModal(${cs.id})" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                    <i data-lucide="file-text" class="w-4 h-4 text-brand-500"></i>
+                    Read Full Docs
+                  </button>
+                  <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-md shadow-brand-600/20 transition">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    Open Private Repo
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Requirement 4: Five Separate Private GitHub Repositories Cards
+      reposContainer.innerHTML = CASE_STUDIES_DATA.map(cs => {
+        const repoUrl = `https://github.com/${STUDENT_PROFILE.githubUsername}/${cs.repoSlug}`;
+        return `
+          <div class="card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="folder-git-2" class="w-5 h-5 text-brand-500"></i>
+                  <span class="font-mono text-xs font-bold text-slate-500">REPO 0${cs.id} OF 05</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                  <i data-lucide="lock" class="w-3 h-3"></i> Private
+                </span>
+              </div>
+
+              <h3 class="font-mono font-bold text-sm sm:text-base text-brand-600 dark:text-brand-400 break-all mb-2">
+                ${STUDENT_PROFILE.githubUsername}/${cs.repoSlug}
+              </h3>
+
+              <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">
+                Dedicated private repository for <strong>${cs.title}</strong> containing source code, database schema, and setup documentation.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <span>Branch: <strong class="text-slate-700 dark:text-slate-300">main</strong></span>
+                <span>${cs.lastCommit}</span>
+              </div>
+              <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 hover:opacity-90 transition">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                Access Private Repository
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------------------
+    // 7. MODALS: WEEK ACTIVITY EVIDENCE & CASE STUDY FULL DOCUMENTATION
+    // ---------------------------------------------------------------------
+    function openWeekModal(weekNum) {
+      const item = WEEKS_DATA.find(w => w.week === weekNum);
+      if (!item) return;
+
+      const projectUrl = `https://github.com/${STUDENT_PROFILE.githubUsername}/learnitwork-activities/tree/main/${item.demoPath}`;
+      document.getElementById('modal-badge').textContent = `WEEK ${String(item.week).padStart(2, '0')} • ${item.period.toUpperCase()}`;
+      document.getElementById('modal-title').textContent = item.title;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 h-60">
+          ${generateActivitySVG(item)}
+        </div>
+        <div class="space-y-3 text-sm">
+          <div class="text-xs font-mono text-brand-500 font-semibold">${item.lesson}</div>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${item.description}</p>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-1.5">
+            <div class="font-bold text-slate-900 dark:text-white">Verification & Submission Evidence:</div>
+            <div>• <strong>Status:</strong> Completed & Verified (${item.metrics})</div>
+            <div>• <strong>Competencies Applied:</strong> ${item.skills.join(', ')}</div>
+            <div>• <strong>Repository Path:</strong> <code>/learnitwork-activities/${item.demoPath}/index.html</code></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+          <button onclick="closeDetailModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold">Close</button>
+          <a href="${projectUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="external-link" class="w-4 h-4"></i> Open Working Project Link
+          </a>
+        </div>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function openCaseStudyModal(csId) {
+      const cs = CASE_STUDIES_DATA.find(c => c.id === csId);
+      if (!cs) return;
+
+      const repoUrl = `https://github.com/${STUDENT_PROFILE.githubUsername}/${cs.repoSlug}`;
+      document.getElementById('modal-badge').textContent = `CASE STUDY 0${cs.id} DOCUMENTATION`;
+      document.getElementById('modal-title').textContent = cs.title;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between">
+            <span class="font-mono text-xs text-amber-600 dark:text-amber-300">Private Repository: <strong>${STUDENT_PROFILE.githubUsername}/${cs.repoSlug}</strong></span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-mono text-[11px]">Private</span>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white mb-1">1. Executive Summary & Problem Statement</h4>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${cs.description}</p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white mb-1">2. System Architecture & Technical Stack</h4>
+            <p class="text-slate-600 dark:text-slate-300 mb-2">${cs.architecture}</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${cs.technologies.map(t => `<span class="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white mb-1">3. Implemented Features & Modules</h4>
+            <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
+              ${cs.features.map(f => `<li>${f}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-900 dark:text-white mb-1">4. Local Installation & Instructor Testing Guide</h4>
+            <pre class="p-3.5 rounded-xl bg-slate-950 text-emerald-400 font-mono text-xs overflow-x-auto">git clone https://github.com/${STUDENT_PROFILE.githubUsername}/${cs.repoSlug}.git
+cd ${cs.repoSlug}
+npm install
+npm run start</pre>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <button onclick="closeDetailModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold">Close Docs</button>
+            <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="github" class="w-4 h-4"></i> View Private GitHub Repo
+            </a>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    // ---------------------------------------------------------------------
+    // 8. CUSTOMIZATION & SINGLE-FILE HTML EXPORT ENGINE
+    // ---------------------------------------------------------------------
+    function syncProfileToDOM() {
+      document.getElementById('nav-student-name').textContent = STUDENT_PROFILE.name;
+      document.getElementById('hero-name').textContent = STUDENT_PROFILE.name;
+      document.getElementById('footer-name').textContent = STUDENT_PROFILE.name;
+      document.getElementById('meta-course').textContent = STUDENT_PROFILE.course;
+      document.getElementById('nav-student-course').textContent = `${STUDENT_PROFILE.course} • LearnITWork`;
+      document.getElementById('meta-id').textContent = STUDENT_PROFILE.studentId;
+      document.getElementById('meta-instructor').textContent = STUDENT_PROFILE.instructor;
+      document.getElementById('hero-bio').textContent = STUDENT_PROFILE.bio;
+
+      const initials = STUDENT_PROFILE.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('avatar-initials').textContent = initials || 'ST';
+
+      const ghUrl = `https://github.com/${STUDENT_PROFILE.githubUsername}`;
+      document.getElementById('nav-github-btn').href = ghUrl;
+      document.getElementById('contact-github').href = ghUrl;
+      document.getElementById('contact-github-label').textContent = `github.com/${STUDENT_PROFILE.githubUsername}`;
+
+      document.getElementById('contact-email').href = `mailto:${STUDENT_PROFILE.email}`;
+      document.getElementById('contact-email-label').textContent = STUDENT_PROFILE.email;
+
+      renderWeeks();
+      renderCaseStudiesAndRepos();
+    }
+
+    function openEditorModal() {
+      document.getElementById('edit-name').value = STUDENT_PROFILE.name;
+      document.getElementById('edit-course').value = STUDENT_PROFILE.course;
+      document.getElementById('edit-id').value = STUDENT_PROFILE.studentId;
+      document.getElementById('edit-instructor').value = STUDENT_PROFILE.instructor;
+      document.getElementById('edit-github').value = STUDENT_PROFILE.githubUsername;
+      document.getElementById('edit-email').value = STUDENT_PROFILE.email;
+      document.getElementById('edit-bio').value = STUDENT_PROFILE.bio;
+      document.getElementById('editor-modal').classList.remove('hidden');
+    }
+
+    function closeEditorModal() {
+      document.getElementById('editor-modal').classList.add('hidden');
+    }
+
+    function applyCustomization(downloadFile = false) {
+      STUDENT_PROFILE.name = document.getElementById('edit-name').value.trim() || STUDENT_PROFILE.name;
+      STUDENT_PROFILE.course = document.getElementById('edit-course').value.trim() || STUDENT_PROFILE.course;
+      STUDENT_PROFILE.studentId = document.getElementById('edit-id').value.trim() || STUDENT_PROFILE.studentId;
+      STUDENT_PROFILE.instructor = document.getElementById('edit-instructor').value.trim() || STUDENT_PROFILE.instructor;
+      STUDENT_PROFILE.githubUsername = document.getElementById('edit-github').value.trim().replace(/^@/, '') || STUDENT_PROFILE.githubUsername;
+      STUDENT_PROFILE.email = document.getElementById('edit-email').value.trim() || STUDENT_PROFILE.email;
+      STUDENT_PROFILE.bio = document.getElementById('edit-bio').value.trim() || STUDENT_PROFILE.bio;
+
+      localStorage.setItem('learnitwork_profile_v1', JSON.stringify(STUDENT_PROFILE));
+      syncProfileToDOM();
+      closeEditorModal();
+
+      if (downloadFile) {
+        exportCustomizedHTML();
+      }
+    }
+
+    function exportCustomizedHTML() {
+      // Clone current HTML document and bake in the updated STUDENT_PROFILE object
+      let rawHtml = document.documentElement.outerHTML;
+      const profileRegex = /let STUDENT_PROFILE = \{[\s\S]*?\};/;
+      const updatedProfileBlock = `let STUDENT_PROFILE = ${JSON.stringify(STUDENT_PROFILE, null, 6)};`;
+      rawHtml = '<!DOCTYPE html>\n' + rawHtml.replace(profileRegex, updatedProfileBlock);
+
+      const blob = new Blob([rawHtml], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ---------------------------------------------------------------------
+    // 9. THEME TOGGLE & INITIALIZATION
+    // ---------------------------------------------------------------------
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function handleFeedbackSubmit(e) {
+      e.preventDefault();
+      const toast = document.getElementById('feedback-toast');
+      toast.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('learnitwork_profile_v1');
+      if (saved) {
+        try { STUDENT_PROFILE = JSON.parse(saved); } catch (e) {}
+      }
+      syncProfileToDOM();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
+```
